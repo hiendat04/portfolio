@@ -13,6 +13,12 @@ export const metadata: Metadata = {
   title: "Dat Mai — Software Engineer",
   description:
     "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
+  openGraph: {
+    title: "Dat Mai — Software Engineer",
+    description:
+      "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
