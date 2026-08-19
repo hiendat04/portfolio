@@ -3,7 +3,7 @@ import type { SkillGroup } from "@/lib/types";
 export const skills: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["Python", "Java", "SQL (PostgreSQL, MySQL, Trino)", "C++", "TypeScript", "JavaScript"],
+    items: ["Python", "Java", "SQL", "C++", "TypeScript", "JavaScript"],
   },
   {
     category: "Data Engineering & Streaming",

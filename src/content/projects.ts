@@ -42,7 +42,8 @@ export const projects: Project[] = [
       "Kubernetes",
       "Kafka",
       "OpenTelemetry",
-      "Prometheus/Grafana",
+      "Prometheus",
+      "Grafana",
       "Keycloak",
     ],
     bullets: [

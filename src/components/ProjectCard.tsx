@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/types";
+import { TechChip } from "@/components/TechChip";
 
 export function ProjectCard({ project }: { project: Project }) {
   const cardInner = (
@@ -16,12 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </ul>
       <div className="mt-5 flex flex-wrap gap-2">
         {project.stack.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted"
-          >
-            {tech}
-          </span>
+          <TechChip key={tech} name={tech} />
         ))}
       </div>
       <div className="mt-5 text-sm font-medium text-accent">

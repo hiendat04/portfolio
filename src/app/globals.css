@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-bg: #fafaf9;
   --color-fg: #18181b;
@@ -11,6 +13,16 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+.dark {
+  --color-bg: #0b0b0e;
+  --color-fg: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-border: #27272a;
+  --color-card: #17171b;
+  --color-accent: #818cf8;
+  --color-accent-fg: #0b0b0e;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -19,6 +31,7 @@ html {
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

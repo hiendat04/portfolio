@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Project } from "@/lib/types";
 import { Reveal } from "@/components/motion/Reveal";
+import { TechChip } from "@/components/TechChip";
 
 export function CaseStudyLayout({
   project,
@@ -31,12 +32,7 @@ export function CaseStudyLayout({
       <Reveal delay={0.15}>
         <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted"
-            >
-              {tech}
-            </span>
+            <TechChip key={tech} name={tech} />
           ))}
         </div>
       </Reveal>

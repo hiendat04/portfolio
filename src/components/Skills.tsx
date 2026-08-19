@@ -1,5 +1,6 @@
 import { skills } from "@/content/skills";
 import { Reveal } from "@/components/motion/Reveal";
+import { TechChip } from "@/components/TechChip";
 
 export function Skills() {
   return (
@@ -16,12 +17,7 @@ export function Skills() {
               <h3 className="text-sm font-semibold text-fg">{group.category}</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted"
-                  >
-                    {item}
-                  </span>
+                  <TechChip key={item} name={item} />
                 ))}
               </div>
             </div>

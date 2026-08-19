@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -27,13 +28,16 @@ export function Nav() {
             </a>
           ))}
         </nav>
-        <a
-          href={site.resumeUrl}
-          download
-          className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
-        >
-          Resume
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href={site.resumeUrl}
+            download
+            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg transition-opacity hover:opacity-90"
+          >
+            Resume
+          </a>
+        </div>
       </div>
     </header>
   );
