@@ -1,0 +1,28 @@
+export type ExperienceEntry = {
+  role: string;
+  org: string;
+  location: string;
+  start: string;
+  end: string;
+  bullets: string[];
+};
+
+export type ProjectLink = {
+  label: string;
+  url: string;
+};
+
+export type Project = {
+  slug: string;
+  name: string;
+  tagline: string;
+  stack: string[];
+  bullets: string[];
+  links: ProjectLink[];
+  caseStudy: boolean;
+};
+
+export type SkillGroup = {
+  category: string;
+  items: string[];
+};
