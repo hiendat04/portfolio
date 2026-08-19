@@ -6,21 +6,19 @@ export function Hero() {
   return (
     <section className="mx-auto max-w-4xl px-6 pb-20 pt-24 sm:pt-32">
       <Reveal>
-        <div className="flex items-center gap-5">
-          <Image
-            src="/images/self-image.png"
-            alt={site.name}
-            width={800}
-            height={1066}
-            priority
-            className="h-28 w-28 shrink-0 rounded-full border border-border object-cover sm:h-36 sm:w-36"
-          />
-          <div>
-            <p className="text-sm font-medium text-accent">{site.role}</p>
-            <h1 className="mt-1 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-              {site.name}
-            </h1>
-          </div>
+        <Image
+          src="/images/self-image.png"
+          alt={site.name}
+          width={800}
+          height={1066}
+          priority
+          className="h-56 w-56 rounded-full border border-border object-cover sm:h-[296px] sm:w-[296px]"
+        />
+        <div className="mt-6">
+          <p className="text-sm font-medium text-accent">{site.role}</p>
+          <h1 className="mt-1 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+            {site.name}
+          </h1>
         </div>
       </Reveal>
       <Reveal delay={0.1}>

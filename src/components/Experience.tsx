@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { experience } from "@/content/experience";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -14,15 +15,28 @@ export function Experience() {
           <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.05}>
             <div className="relative">
               <span className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-accent" />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-base font-semibold text-fg">{entry.role}</h3>
-                <span className="text-sm text-muted">
-                  {entry.start} – {entry.end}
-                </span>
+              <div className="flex items-start gap-3">
+                {entry.logo && (
+                  <Image
+                    src={entry.logo}
+                    alt={`${entry.org} logo`}
+                    width={100}
+                    height={100}
+                    className="h-10 w-10 shrink-0 rounded-lg border border-border object-cover"
+                  />
+                )}
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="text-base font-semibold text-fg">{entry.role}</h3>
+                    <span className="text-sm text-muted">
+                      {entry.start} – {entry.end}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted">
+                    {entry.org} · {entry.location}
+                  </p>
+                </div>
               </div>
-              <p className="text-sm text-muted">
-                {entry.org} · {entry.location}
-              </p>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-fg">
                 {entry.bullets.map((bullet) => (
                   <li key={bullet} className="flex gap-2">
