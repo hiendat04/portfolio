@@ -5,7 +5,7 @@ AI, MLOps & Data Engineering.
 
 ## Stack
 
-Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Framer Motion.
+Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion.
 Fully static — no CMS, no database.
 
 ## Local development

@@ -15,7 +15,7 @@ export const skills: SkillGroup[] = [
   },
   {
     category: "Backend",
-    items: ["Spring Boot", "FastAPI", "Flask"],
+    items: ["Spring Boot", "Spring Security (JWT/OAuth2)", "Spring Data JPA", "Hibernate", "JUnit5", "FastAPI", "Flask", "React Query (TanStack)"],
   },
   {
     category: "Database",

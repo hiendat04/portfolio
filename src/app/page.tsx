@@ -16,8 +16,8 @@ export default function Home() {
         <Experience />
         <Projects />
         <Skills />
-        <Contact />
       </main>
+      <Contact />
     </>
   );
 }

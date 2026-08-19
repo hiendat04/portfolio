@@ -3,7 +3,7 @@ import type { Project } from "@/lib/types";
 
 export function ProjectCard({ project }: { project: Project }) {
   const cardInner = (
-    <div className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-accent">
+    <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-0.5 hover:border-accent">
       <h3 className="text-lg font-semibold text-fg">{project.name}</h3>
       <p className="mt-2 text-sm text-muted">{project.tagline}</p>
       <ul className="mt-4 flex-1 space-y-1.5 text-sm text-fg">

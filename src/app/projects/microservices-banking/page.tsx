@@ -31,8 +31,8 @@ export default function MicroservicesBankingPage() {
           Three Spring Boot services — Accounts, Cards, and Loans — sit
           behind a Spring Cloud Gateway, register with a Eureka discovery
           server, and pull shared configuration from a dedicated Config
-          Server. Each service exposes 15+ REST endpoints documented through
-          OpenAPI/Swagger, which keeps the contract between services (and
+          Server. The three services together expose 15+ REST endpoints
+          documented through OpenAPI/Swagger, which keeps the contract between services (and
           future consumers) explicit and testable rather than implied by the
           code.
         </p>
@@ -44,7 +44,8 @@ export default function MicroservicesBankingPage() {
           distributed tracing, feeding Prometheus/Grafana dashboards so a
           request can be followed across service boundaries instead of
           disappearing into a black box. Keycloak handles
-          authentication/authorization, and the whole stack is packaged for
+          authentication/authorization, and Kafka handles asynchronous
+          messaging between services. The whole stack is packaged for
           Dockerized local deployment and Kubernetes-ready service
           packaging.
         </p>

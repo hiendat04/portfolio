@@ -51,6 +51,8 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Accounts Service", url: "https://github.com/hiendat04/microservice-accounts" },
+      { label: "Cards Service", url: "https://github.com/hiendat04/microservice-cards" },
+      { label: "Loans Service", url: "https://github.com/hiendat04/microservice-loans" },
       { label: "Config Server", url: "https://github.com/hiendat04/microservice-config-server" },
       { label: "Eureka Server", url: "https://github.com/hiendat04/microservice-eureka-server" },
       { label: "Gateway Server", url: "https://github.com/hiendat04/microservice-gateway-server" },

@@ -34,8 +34,10 @@ export default function FraudStreamPage() {
           from Kafka in real time — both writing into the same Iceberg
           catalog on PostgreSQL, so downstream consumers query one governed
           source of truth instead of two. Airflow orchestrates the
-          Bronze-to-Gold promotion of data through asset-aware DAGs, and
-          DataHub tracks lineage across all three pipelines end to end.
+          Bronze-to-Gold promotion of data through asset-aware DAGs — the
+          third pipeline in the system. DataHub tracks lineage across all
+          three — the Spark batch pipeline, the Flink streaming pipeline, and
+          the Airflow orchestration pipeline — end to end.
         </p>
       </section>
       <section>
