@@ -1,0 +1,46 @@
+import { site } from "@/content/site";
+import { Reveal } from "@/components/motion/Reveal";
+
+export function Hero() {
+  return (
+    <section className="mx-auto max-w-4xl px-6 pb-20 pt-24 sm:pt-32">
+      <Reveal>
+        <p className="text-sm font-medium text-accent">{site.role}</p>
+      </Reveal>
+      <Reveal delay={0.05}>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+          {site.name}
+        </h1>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <p className="mt-5 max-w-2xl text-lg text-muted">{site.tagline}</p>
+      </Reveal>
+      <Reveal delay={0.15}>
+        <div className="mt-8 flex flex-wrap gap-4 text-sm">
+          <a
+            href={`mailto:${site.email}`}
+            className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            Email
+          </a>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            GitHub
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
