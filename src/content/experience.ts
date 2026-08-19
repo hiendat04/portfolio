@@ -6,7 +6,7 @@ export const experience: ExperienceEntry[] = [
     org: "Wichita State University",
     location: "Kansas, U.S.",
     start: "Jan 2026",
-    end: "May 2026",
+    end: "Present",
     logo: "/images/wichita_state_university_logo.jpeg",
     bullets: [
       "Selected as GTA to instruct 50+ undergraduates in C++ OOP and Programming Paradigms, covering memory management, pointer arithmetic, inheritance, polymorphism, and procedural/functional/logic paradigms.",
