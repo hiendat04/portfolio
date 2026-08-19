@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/content/projects";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
@@ -39,6 +40,15 @@ export default function FraudStreamPage() {
           three — the Spark batch pipeline, the Flink streaming pipeline, and
           the Airflow orchestration pipeline — end to end.
         </p>
+        <div className="mt-6 overflow-hidden rounded-2xl border border-border">
+          <Image
+            src="/images/architecture.png"
+            alt="FraudStream architecture diagram: Spark batch and Flink streaming pipelines writing into a shared Apache Iceberg catalog on PostgreSQL, orchestrated by Airflow and tracked in DataHub"
+            width={2000}
+            height={843}
+            className="w-full"
+          />
+        </div>
       </section>
       <section>
         <h2 className="text-lg font-semibold text-fg">Performance work</h2>

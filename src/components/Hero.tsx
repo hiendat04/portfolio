@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -5,12 +6,22 @@ export function Hero() {
   return (
     <section className="mx-auto max-w-4xl px-6 pb-20 pt-24 sm:pt-32">
       <Reveal>
-        <p className="text-sm font-medium text-accent">{site.role}</p>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-          {site.name}
-        </h1>
+        <div className="flex items-center gap-4">
+          <Image
+            src="/images/self-image.png"
+            alt={site.name}
+            width={800}
+            height={1066}
+            priority
+            className="h-16 w-16 shrink-0 rounded-full border border-border object-cover sm:h-20 sm:w-20"
+          />
+          <div>
+            <p className="text-sm font-medium text-accent">{site.role}</p>
+            <h1 className="mt-1 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+              {site.name}
+            </h1>
+          </div>
+        </div>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="mt-5 max-w-2xl text-lg text-muted">{site.tagline}</p>
