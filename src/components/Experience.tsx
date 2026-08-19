@@ -1,0 +1,40 @@
+import { experience } from "@/content/experience";
+import { Reveal } from "@/components/motion/Reveal";
+
+export function Experience() {
+  return (
+    <section id="experience" className="mx-auto max-w-4xl px-6 py-16">
+      <Reveal>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+          Experience
+        </h2>
+      </Reveal>
+      <div className="mt-8 space-y-10 border-l border-border pl-6">
+        {experience.map((entry, i) => (
+          <Reveal key={`${entry.org}-${entry.role}`} delay={i * 0.05}>
+            <div className="relative">
+              <span className="absolute -left-[27px] top-1.5 h-2 w-2 rounded-full bg-accent" />
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-semibold text-fg">{entry.role}</h3>
+                <span className="text-sm text-muted">
+                  {entry.start} – {entry.end}
+                </span>
+              </div>
+              <p className="text-sm text-muted">
+                {entry.org} · {entry.location}
+              </p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-fg">
+                {entry.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-2">
+                    <span className="text-accent">–</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
