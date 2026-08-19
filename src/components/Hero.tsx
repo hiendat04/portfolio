@@ -6,14 +6,14 @@ export function Hero() {
   return (
     <section className="mx-auto max-w-4xl px-6 pb-20 pt-24 sm:pt-32">
       <Reveal>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <Image
             src="/images/self-image.png"
             alt={site.name}
             width={800}
             height={1066}
             priority
-            className="h-16 w-16 shrink-0 rounded-full border border-border object-cover sm:h-20 sm:w-20"
+            className="h-28 w-28 shrink-0 rounded-full border border-border object-cover sm:h-36 sm:w-36"
           />
           <div>
             <p className="text-sm font-medium text-accent">{site.role}</p>

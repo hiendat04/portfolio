@@ -28,6 +28,7 @@ export const projects: Project[] = [
       },
     ],
     caseStudy: true,
+    image: "/images/architecture.png",
   },
   {
     slug: "microservices-banking",

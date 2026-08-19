@@ -20,6 +20,7 @@ export type Project = {
   bullets: string[];
   links: ProjectLink[];
   caseStudy: boolean;
+  image?: string;
 };
 
 export type SkillGroup = {
