@@ -11,6 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-khaki-theta-31y8tcsndb.vercel.app"),
   title: "Dat Mai | Software Engineer",
   description:
     "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
@@ -19,6 +20,12 @@ export const metadata: Metadata = {
     description:
       "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dat Mai | Software Engineer",
+    description:
+      "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
   },
 };
 

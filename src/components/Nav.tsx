@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/content/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -15,6 +16,8 @@ const navLinks = [
 
 export function Nav() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const sections = navLinks
@@ -67,8 +70,59 @@ export function Nav() {
           >
             Resume
           </a>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            className="flex h-8 w-8 items-center justify-center text-fg sm:hidden"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              {mobileOpen ? (
+                <path
+                  d="M5 5l10 10M15 5 5 15"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 5h14M3 10h14M3 15h14"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
+            animate={shouldReduceMotion ? undefined : { opacity: 1, height: "auto" }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-border bg-bg sm:hidden"
+          >
+            <div className="flex flex-col px-6 py-4 text-sm">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-2.5 transition-colors hover:text-fg ${
+                    activeId === link.id ? "font-medium text-fg" : "text-muted"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
