@@ -104,14 +104,19 @@ export function Nav() {
             animate={shouldReduceMotion ? undefined : { opacity: 1, height: "auto" }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-bg sm:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-t border-border bg-bg sm:hidden"
           >
             <div className="flex flex-col px-6 py-4 text-sm">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setMobileOpen(false);
+                    document.getElementById(link.id)?.scrollIntoView({ behavior: "instant" });
+                    history.pushState(null, "", link.href);
+                  }}
                   className={`py-2.5 transition-colors hover:text-fg ${
                     activeId === link.id ? "font-medium text-fg" : "text-muted"
                   }`}
