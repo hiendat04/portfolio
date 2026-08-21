@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/content/projects";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
+import { ImageLightbox } from "@/components/ImageLightbox";
+import { CompareSlider } from "@/components/CompareSlider";
 
 const project = getProjectBySlug("fraudstream");
 
@@ -41,7 +42,7 @@ export default function FraudStreamPage() {
           orchestration) end to end.
         </p>
         <div className="mt-6 overflow-hidden rounded-2xl border border-border">
-          <Image
+          <ImageLightbox
             src="/images/architecture.png"
             alt="FraudStream architecture diagram: Spark batch and Flink streaming pipelines writing into a shared Apache Iceberg catalog on PostgreSQL, orchestrated by Airflow and tracked in DataHub"
             width={2000}
@@ -60,55 +61,37 @@ export default function FraudStreamPage() {
           parallelism 4x shrank the Flink execution graph from 30 vertices to
           6, draining a backlog that had been building up in Kafka.
         </p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <figure className="overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/images/fraudstream/spark-baseline.png"
-              alt="Spark SQL query summary before optimization: main query duration of 4.1 minutes"
-              width={1999}
-              height={839}
-              className="w-full"
+        <div className="mt-6 grid gap-8 sm:grid-cols-2">
+          <div>
+            <CompareSlider
+              beforeSrc="/images/fraudstream/spark-baseline.png"
+              beforeAlt="Spark SQL query summary before optimization: main query duration of 4.1 minutes"
+              beforeLabel="4.1 min"
+              afterSrc="/images/fraudstream/spark-optimized.png"
+              afterAlt="Spark SQL query summary after optimization: main query duration of 21 seconds"
+              afterLabel="21 s"
+              aspectWidth={1999}
+              aspectHeight={839}
             />
-            <figcaption className="border-t border-border bg-card px-4 py-2 text-xs text-muted">
-              Spark query duration, baseline: 4.1 min
-            </figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/images/fraudstream/spark-optimized.png"
-              alt="Spark SQL query summary after optimization: main query duration of 21 seconds"
-              width={1999}
-              height={745}
-              className="w-full"
+            <p className="mt-2 text-xs text-muted">
+              Drag to compare: Spark query duration, baseline vs. optimized
+            </p>
+          </div>
+          <div>
+            <CompareSlider
+              beforeSrc="/images/fraudstream/flink-baseline.png"
+              beforeAlt="Flink job graph before optimization, spanning 30 execution vertices"
+              beforeLabel="30 vertices"
+              afterSrc="/images/fraudstream/flink-optimized.png"
+              afterAlt="Flink job graph after optimization, chained down to 6 execution vertices"
+              afterLabel="6 vertices"
+              aspectWidth={2430}
+              aspectHeight={1414}
             />
-            <figcaption className="border-t border-border bg-card px-4 py-2 text-xs text-muted">
-              Spark query duration, optimized: 21 s
-            </figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/images/fraudstream/flink-baseline.png"
-              alt="Flink job graph before optimization, spanning 30 execution vertices"
-              width={2430}
-              height={1414}
-              className="w-full"
-            />
-            <figcaption className="border-t border-border bg-card px-4 py-2 text-xs text-muted">
-              Flink execution graph, baseline: 30 vertices
-            </figcaption>
-          </figure>
-          <figure className="overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/images/fraudstream/flink-optimized.png"
-              alt="Flink job graph after optimization, chained down to 6 execution vertices"
-              width={2438}
-              height={1478}
-              className="w-full"
-            />
-            <figcaption className="border-t border-border bg-card px-4 py-2 text-xs text-muted">
-              Flink execution graph, optimized: 6 vertices
-            </figcaption>
-          </figure>
+            <p className="mt-2 text-xs text-muted">
+              Drag to compare: Flink execution graph, baseline vs. optimized
+            </p>
+          </div>
         </div>
       </section>
       <section>
