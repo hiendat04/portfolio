@@ -44,7 +44,7 @@ export function Experience() {
                 {entry.bullets.map((bullet, bi) => (
                   <li key={bullet}>
                     <Reveal delay={baseDelay + 0.08 + bi * 0.03} className="flex gap-2">
-                      <span className="text-accent">–</span>
+                      <span className="text-accent">•</span>
                       <span>{bullet}</span>
                     </Reveal>
                   </li>

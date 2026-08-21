@@ -11,11 +11,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Dat Mai — Software Engineer",
+  title: "Dat Mai | Software Engineer",
   description:
     "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
   openGraph: {
-    title: "Dat Mai — Software Engineer",
+    title: "Dat Mai | Software Engineer",
     description:
       "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
     type: "website",

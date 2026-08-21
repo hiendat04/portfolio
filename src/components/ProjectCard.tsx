@@ -23,7 +23,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <ul className="mt-4 flex-1 space-y-1.5 text-sm text-fg">
           {project.bullets.slice(0, 2).map((bullet) => (
             <li key={bullet} className="flex gap-2">
-              <span className="text-accent">–</span>
+              <span className="text-accent">•</span>
               <span>{bullet}</span>
             </li>
           ))}

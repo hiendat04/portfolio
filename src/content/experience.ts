@@ -2,7 +2,7 @@ import type { ExperienceEntry } from "@/lib/types";
 
 export const experience: ExperienceEntry[] = [
   {
-    role: "Graduate Teaching Assistant — OOP & Programming Paradigms",
+    role: "Graduate Teaching Assistant (OOP & Programming Paradigms)",
     org: "Wichita State University",
     location: "Kansas, U.S.",
     start: "Jan 2026",
