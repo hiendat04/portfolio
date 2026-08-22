@@ -5,9 +5,9 @@ import { HeroSpotlight } from "@/components/HeroSpotlight";
 
 export function Hero() {
   return (
-    <section className="relative mx-auto max-w-4xl overflow-hidden px-6 pb-20 pt-24 sm:pt-32">
+    <section className="relative overflow-hidden pb-20 pt-24 sm:pt-32">
       <HeroSpotlight />
-      <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
+      <div className="relative mx-auto flex max-w-4xl flex-col gap-8 px-6 sm:flex-row sm:items-center">
         <Reveal>
           <Image
             src="/images/self-image.png"
