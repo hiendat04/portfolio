@@ -7,6 +7,7 @@ export const site = {
   education: "M.S. in Computer Science (GPA 4.0/4.0), Wichita State University, expected May 2027",
   email: "hiendat04@gmail.com",
   github: "https://github.com/hiendat04",
+  portfolioRepo: "https://github.com/hiendat04/portfolio",
   githubUsername: "hiendat04",
   leetcodeUsername: "codenoob44",
   linkedin: "https://www.linkedin.com/in/dat-mai-037a51273/",

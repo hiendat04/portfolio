@@ -37,7 +37,15 @@ export function Contact() {
           </a>
         </div>
         <p className="mt-10 text-xs text-muted">
-          © {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.
+          © {new Date().getFullYear()} {site.name}. Built with Next.js &amp; Tailwind CSS.{" "}
+          <a
+            href={site.portfolioRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-border underline-offset-2 transition-colors hover:text-accent"
+          >
+            View source
+          </a>
         </p>
       </Reveal>
     </footer>
