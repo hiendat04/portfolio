@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
@@ -10,7 +11,7 @@ import { Contact } from "@/components/Contact";
 
 export default function Home() {
   return (
-    <>
+    <ViewTransition>
       <Nav />
       <main>
         <Hero />
@@ -22,6 +23,6 @@ export default function Home() {
         <Activity />
       </main>
       <Contact />
-    </>
+    </ViewTransition>
   );
 }

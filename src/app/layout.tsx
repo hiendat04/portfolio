@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { CommandPalette } from "@/components/CommandPalette";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,8 +12,18 @@ const inter = Inter({
   display: "swap",
 });
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-khaki-theta-31y8tcsndb.vercel.app"),
+  metadataBase: new URL(site.url),
   title: "Dat Mai | Software Engineer",
   description:
     "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
@@ -34,6 +45,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1 !important;transform:none !important}`}</style>
         </noscript>

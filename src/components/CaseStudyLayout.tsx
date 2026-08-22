@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { Project } from "@/lib/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { TechChip } from "@/components/TechChip";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 export function CaseStudyLayout({
   project,
@@ -13,6 +14,7 @@ export function CaseStudyLayout({
 }) {
   return (
     <main className="mx-auto max-w-3xl px-6 py-20">
+      <ScrollProgress />
       <Reveal>
         <Link
           href="/#projects"

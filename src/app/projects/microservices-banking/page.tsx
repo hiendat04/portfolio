@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/content/projects";
 import { CaseStudyLayout } from "@/components/CaseStudyLayout";
@@ -14,6 +15,7 @@ export default function MicroservicesBankingPage() {
   if (!project) notFound();
 
   return (
+    <ViewTransition>
     <CaseStudyLayout project={project}>
       <section>
         <h2 className="text-lg font-semibold text-fg">The problem</h2>
@@ -59,5 +61,6 @@ export default function MicroservicesBankingPage() {
         </p>
       </section>
     </CaseStudyLayout>
+    </ViewTransition>
   );
 }
