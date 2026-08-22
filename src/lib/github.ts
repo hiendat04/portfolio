@@ -24,9 +24,9 @@ const LEVEL_MAP: Record<string, 0 | 1 | 2 | 3 | 4> = {
 };
 
 const QUERY = `
-  query($login: String!) {
+  query($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
-      contributionsCollection {
+      contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
           totalContributions
           weeks {
@@ -42,7 +42,10 @@ const QUERY = `
   }
 `;
 
-function computeStreaks(days: ContributionDay[]): { activeDays: number; currentStreak: number; longestStreak: number } {
+function computeStreaks(
+  days: ContributionDay[],
+  todayStr: string
+): { activeDays: number; currentStreak: number; longestStreak: number } {
   let activeDays = 0;
   let longestStreak = 0;
   let runningStreak = 0;
@@ -61,9 +64,15 @@ function computeStreaks(days: ContributionDay[]): { activeDays: number; currentS
   for (let i = days.length - 1; i >= 0; i -= 1) {
     if (days[i].count > 0) {
       currentStreak += 1;
-    } else {
-      break;
+      continue;
     }
+    // Today isn't over yet, so a zero so far doesn't mean the streak broke -
+    // skip it and keep looking at fully-elapsed days. Any other zero day
+    // genuinely ends the streak.
+    if (days[i].date === todayStr) {
+      continue;
+    }
+    break;
   }
 
   return { activeDays, currentStreak, longestStreak };
@@ -76,6 +85,10 @@ export async function getGitHubContributions(): Promise<GitHubContributions | nu
   }
 
   try {
+    const to = new Date();
+    const from = new Date(to);
+    from.setMonth(from.getMonth() - 6);
+
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
       headers: {
@@ -84,7 +97,11 @@ export async function getGitHubContributions(): Promise<GitHubContributions | nu
       },
       body: JSON.stringify({
         query: QUERY,
-        variables: { login: site.githubUsername },
+        variables: {
+          login: site.githubUsername,
+          from: from.toISOString(),
+          to: to.toISOString(),
+        },
       }),
       next: { revalidate: 3600 },
     });
@@ -99,16 +116,21 @@ export async function getGitHubContributions(): Promise<GitHubContributions | nu
       return null;
     }
 
-    const days: ContributionDay[] = calendar.weeks.flatMap(
-      (week: { contributionDays: { date: string; contributionCount: number; contributionLevel: string }[] }) =>
-        week.contributionDays.map((d) => ({
-          date: d.date,
-          count: d.contributionCount,
-          level: LEVEL_MAP[d.contributionLevel] ?? 0,
-        }))
-    );
+    const todayStr = to.toISOString().slice(0, 10);
+    const days: ContributionDay[] = calendar.weeks
+      .flatMap(
+        (week: { contributionDays: { date: string; contributionCount: number; contributionLevel: string }[] }) =>
+          week.contributionDays.map((d) => ({
+            date: d.date,
+            count: d.contributionCount,
+            level: LEVEL_MAP[d.contributionLevel] ?? 0,
+          }))
+      )
+      // The API can include a day or two beyond "to"; drop anything after
+      // today so the graph and streaks never show not-yet-happened days.
+      .filter((d: ContributionDay) => d.date <= todayStr);
 
-    const { activeDays, currentStreak, longestStreak } = computeStreaks(days);
+    const { activeDays, currentStreak, longestStreak } = computeStreaks(days, todayStr);
 
     return {
       totalContributions: calendar.totalContributions,

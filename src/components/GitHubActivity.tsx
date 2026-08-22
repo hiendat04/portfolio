@@ -75,7 +75,7 @@ export async function GitHubActivity() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-sm font-semibold text-fg">GitHub Activity</h3>
         <span className="text-xs text-muted">
-          {contributions.totalContributions} contributions in the last year
+          {contributions.totalContributions} contributions in the last 6 months
         </span>
       </div>
       <div className="mt-4 flex gap-4 text-xs text-muted">
