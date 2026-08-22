@@ -86,8 +86,19 @@ export async function getGitHubContributions(): Promise<GitHubContributions | nu
 
   try {
     const to = new Date();
-    const from = new Date(to);
-    from.setMonth(from.getMonth() - 6);
+    // Start of the month 5 months back (so the window is 6 calendar months:
+    // e.g. today in August -> from March 1) rather than a rolling 6-month
+    // lookback, which bleeds into a sliver of a 7th month too narrow to
+    // label. GitHub returns a partial week as-is instead of aligning it to
+    // Sunday, and the grid below assumes Sunday-aligned weeks, so snap
+    // forward to the next Sunday when the 1st isn't already one - this
+    // never pulls in days from the prior month.
+    const monthStart = new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1));
+    const dayOfWeek = monthStart.getUTCDay();
+    const from =
+      dayOfWeek === 0
+        ? monthStart
+        : new Date(Date.UTC(to.getUTCFullYear(), to.getUTCMonth() - 5, 1 + (7 - dayOfWeek)));
 
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
