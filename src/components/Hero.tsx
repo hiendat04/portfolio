@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
+import { HeroSpotlight } from "@/components/HeroSpotlight";
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-4xl px-6 pb-20 pt-24 sm:pt-32">
-      <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+    <section className="relative mx-auto max-w-4xl overflow-hidden px-6 pb-20 pt-24 sm:pt-32">
+      <HeroSpotlight />
+      <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
         <Reveal>
           <Image
             src="/images/self-image.png"

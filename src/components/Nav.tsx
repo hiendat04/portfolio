@@ -4,16 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/content/site";
+import { navLinks } from "@/content/nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
-
-const navLinks = [
-  { href: "#about", id: "about", label: "About" },
-  { href: "#experience", id: "experience", label: "Experience" },
-  { href: "#projects", id: "projects", label: "Projects" },
-  { href: "#skills", id: "skills", label: "Skills" },
-  { href: "#activity", id: "activity", label: "Activity" },
-  { href: "#contact", id: "contact", label: "Contact" },
-];
 
 export function Nav() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -46,7 +38,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-        <Link href="/" className="text-sm font-semibold tracking-tight text-fg">
+        <Link href="/" className="text-md font-semibold tracking-tight text-fg">
           {site.name}
         </Link>
         <nav className="hidden gap-6 text-sm sm:flex">
@@ -63,6 +55,15 @@ export function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("toggle-command-palette"))}
+            aria-label="Open command palette"
+            className="hidden items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent sm:flex"
+          >
+            <kbd className="font-sans">⌘</kbd>
+            <kbd className="font-sans">K</kbd>
+          </button>
           <ThemeToggle />
           <a
             href={site.resumeUrl}
