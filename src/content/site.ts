@@ -4,7 +4,7 @@ export const site = {
   role: "Software Engineer",
   tagline:
     "Backend engineer bridging into Applied AI, MLOps & Data Engineering",
-  bio: "I build high-availability backend systems and production-grade data pipelines, and I'm growing that foundation into machine learning engineering. My belief: a model is only as trustworthy as the pipeline feeding it, so I focus on making data as reliable as core banking infrastructure before it ever reaches a model.",
+  bio: "I started on the backend, writing Spring Boot services and chasing N+1 queries out of a fintech's API. What pulled me toward data engineering was a summer at Sun Life spent automating validation for a migration, where the hard part was never the transformation, it was proving the numbers were still right afterward. That's still the part I care about most: a fraud model is only as trustworthy as the pipeline feeding it, so I'd rather spend my time on lineage, deduplication, and validation than on model architecture.",
   education: "M.S. in Computer Science (GPA 4.0/4.0), Wichita State University, expected May 2027",
   email: "hiendat04@gmail.com",
   github: "https://github.com/hiendat04",
