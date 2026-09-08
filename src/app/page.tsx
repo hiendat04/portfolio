@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { PipelineFlow } from "@/components/PipelineFlow";
 import { Stats } from "@/components/Stats";
 import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
@@ -16,7 +15,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <PipelineFlow />
         <Stats />
         <About />
         <Experience />

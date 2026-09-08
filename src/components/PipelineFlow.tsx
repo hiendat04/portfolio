@@ -358,14 +358,11 @@ export function PipelineFlow() {
     active === ALERTS.id ? ALERTS : STAGES.find((stage) => stage.id === active);
 
   return (
-    <section id="pipeline" className="border-y border-border py-16">
-      <div className="mx-auto max-w-4xl px-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 className="text-base font-medium text-fg">
-            A transaction moving through FraudStream
-          </h2>
-          <p className="text-xs text-muted">Simulated replay of the streaming path</p>
-        </div>
+    <section>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="text-lg font-semibold text-fg">The streaming path, running</h2>
+        <p className="text-xs text-muted">Simulated replay</p>
+      </div>
 
         <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
           <div
@@ -443,8 +440,7 @@ export function PipelineFlow() {
           {activeStage
             ? activeStage.detail
             : "Hover or tap a stage to see what happens to an event there."}
-        </p>
-      </div>
+      </p>
     </section>
   );
 }
