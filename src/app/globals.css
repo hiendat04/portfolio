@@ -11,6 +11,7 @@
   --color-accent: #4c5fd5;
   --color-accent-fg: #ffffff;
   --color-accent-rgb: 76 95 213;
+  --color-signal: #b45309;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -23,6 +24,7 @@
   --color-accent: #818cf8;
   --color-accent-fg: #0b0b0e;
   --color-accent-rgb: 129 140 248;
+  --color-signal: #f59e0b;
 }
 
 html {
