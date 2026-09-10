@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { experience } from "@/content/experience";
 import { Reveal } from "@/components/motion/Reveal";
+import { DecodeText } from "@/components/DecodeText";
 
 export function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-4xl px-6 py-16">
       <Reveal>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          Experience
+          <DecodeText text="Experience" />
         </h2>
       </Reveal>
       <div className="mt-8 space-y-10 border-l border-border pl-6">

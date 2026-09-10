@@ -1,12 +1,13 @@
 import { site } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
+import { DecodeText } from "@/components/DecodeText";
 
 export function Contact() {
   return (
     <footer id="contact" className="mx-auto max-w-4xl px-6 py-16">
       <Reveal>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          Contact
+          <DecodeText text="Contact" />
         </h2>
         <p className="mt-4 max-w-xl text-base text-fg">
           Open to backend, applied AI, MLOps, and data engineering roles. The

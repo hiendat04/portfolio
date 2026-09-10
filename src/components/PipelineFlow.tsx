@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type Kind = "normal" | "dupe" | "fraud";
 
@@ -95,7 +95,7 @@ export function PipelineFlow() {
   const [counts, setCounts] = useState({ processed: 0, dupes: 0, alerts: 0 });
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   const active = pinned ?? hovered;
 

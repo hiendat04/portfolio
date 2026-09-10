@@ -1,12 +1,13 @@
 import { site } from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
+import { DecodeText } from "@/components/DecodeText";
 
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-4xl px-6 py-16">
       <Reveal>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          About
+          <DecodeText text="About" />
         </h2>
       </Reveal>
       <Reveal delay={0.05}>

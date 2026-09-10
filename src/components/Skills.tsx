@@ -1,5 +1,6 @@
 import { skills } from "@/content/skills";
 import { Reveal } from "@/components/motion/Reveal";
+import { DecodeText } from "@/components/DecodeText";
 import { TechChip } from "@/components/TechChip";
 
 export function Skills() {
@@ -7,7 +8,7 @@ export function Skills() {
     <section id="skills" className="mx-auto max-w-4xl px-6 py-16">
       <Reveal>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          Skills
+          <DecodeText text="Skills" />
         </h2>
       </Reveal>
       <div className="mt-8 grid gap-6 sm:grid-cols-2">

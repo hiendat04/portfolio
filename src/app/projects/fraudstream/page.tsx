@@ -6,6 +6,7 @@ import { CaseStudyLayout } from "@/components/CaseStudyLayout";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { CompareSlider } from "@/components/CompareSlider";
 import { PipelineFlow } from "@/components/PipelineFlow";
+import { SqlConsole } from "@/components/SqlConsole";
 
 const project = getProjectBySlug("fraudstream");
 
@@ -88,6 +89,7 @@ export default function FraudStreamPage() {
         </div>
       </section>
       <PipelineFlow />
+      <SqlConsole />
       <section>
         <h2 className="text-lg font-semibold text-fg">Performance work</h2>
         <p className="mt-3 leading-relaxed text-muted">

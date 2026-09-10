@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/content/site";
 import { navLinks } from "@/content/nav";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 export function Nav() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const sections = navLinks

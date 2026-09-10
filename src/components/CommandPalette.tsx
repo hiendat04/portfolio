@@ -70,6 +70,16 @@ export function CommandPalette() {
         run: () => window.open(`mailto:${site.email}`, "_blank"),
       },
       {
+        id: "sql",
+        label: "Query the FraudStream lakehouse",
+        run: () => router.push("/projects/fraudstream#query"),
+      },
+      {
+        id: "stream",
+        label: "Pause or resume the stream rail",
+        run: () => window.dispatchEvent(new Event("toggle-stream-rail")),
+      },
+      {
         id: "theme",
         label: resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode",
         run: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),

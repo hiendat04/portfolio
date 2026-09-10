@@ -8,11 +8,13 @@ import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Activity } from "@/components/Activity";
 import { Contact } from "@/components/Contact";
+import { StreamRail } from "@/components/StreamRail";
 
 export default function Home() {
   return (
     <ViewTransition>
       <Nav />
+      <StreamRail />
       <main>
         <Hero />
         <Stats />

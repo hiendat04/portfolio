@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type CompareSliderProps = {
   beforeSrc: string;
@@ -134,7 +135,7 @@ export function CompareSlider({
   const thumb = useDragCompare(50);
   const zoomed = useDragCompare(50);
   const [isOpen, setIsOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return;
