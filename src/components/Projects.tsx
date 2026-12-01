@@ -1,23 +1,17 @@
 import { projects } from "@/content/projects";
 import { ProjectCard } from "@/components/ProjectCard";
-import { Reveal } from "@/components/motion/Reveal";
-import { DecodeText } from "@/components/DecodeText";
+import { Section } from "@/components/Section";
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-4xl px-6 py-16">
-      <Reveal>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          <DecodeText text="Projects" />
-        </h2>
-      </Reveal>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        {projects.map((project, i) => (
-          <Reveal key={project.slug} delay={i * 0.05}>
+    <Section id="projects" title="Projects">
+      <ul className="-mt-6 divide-y divide-border">
+        {projects.map((project) => (
+          <li key={project.slug}>
             <ProjectCard project={project} />
-          </Reveal>
+          </li>
         ))}
-      </div>
-    </section>
+      </ul>
+    </Section>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks } from "@/content/nav";
 import { projects } from "@/content/projects";
@@ -22,7 +21,6 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const pathname = usePathname();
-  const { setTheme, resolvedTheme } = useTheme();
 
   const commands = useMemo<Command[]>(() => {
     const goToSection = (id: string) => () => {
@@ -74,20 +72,10 @@ export function CommandPalette() {
         label: "Query the FraudStream lakehouse",
         run: () => router.push("/projects/fraudstream#query"),
       },
-      {
-        id: "stream",
-        label: "Pause or resume the stream rail",
-        run: () => window.dispatchEvent(new Event("toggle-stream-rail")),
-      },
-      {
-        id: "theme",
-        label: resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode",
-        run: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
-      },
     ];
 
     return [...sectionCommands, ...caseStudyCommands, ...linkCommands];
-  }, [pathname, router, resolvedTheme, setTheme]);
+  }, [pathname, router]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -157,7 +145,7 @@ export function CommandPalette() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-black/50 px-4 pt-[15vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-fg/30 px-4 pt-[15vh]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -165,7 +153,7 @@ export function CommandPalette() {
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.15 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-lg border border-border bg-card"
           >
             <input
               ref={inputRef}
@@ -175,12 +163,13 @@ export function CommandPalette() {
                 setActiveIndex(0);
               }}
               onKeyDown={onInputKeyDown}
-              placeholder="Type a command or search..."
-              className="w-full border-b border-border bg-transparent px-4 py-3.5 text-sm text-fg outline-none placeholder:text-muted"
+              placeholder="Search pages and links"
+              aria-label="Search pages and links"
+              className="w-full border-b border-border bg-transparent px-4 py-3.5 text-[1.0625rem] text-fg outline-none placeholder:text-muted"
             />
             <ul className="max-h-80 overflow-y-auto py-2">
               {filtered.length === 0 && (
-                <li className="px-4 py-3 text-sm text-muted">No matching commands</li>
+                <li className="px-4 py-3 text-[0.9375rem] text-muted">Nothing matches. Try a section name, a project or &ldquo;resume&rdquo;.</li>
               )}
               {filtered.map((command, i) => (
                 <li key={command.id}>
@@ -188,8 +177,8 @@ export function CommandPalette() {
                     type="button"
                     onClick={() => runCommand(command)}
                     onMouseEnter={() => setActiveIndex(i)}
-                    className={`block w-full px-4 py-2.5 text-left text-sm transition-colors ${
-                      i === activeIndex ? "bg-accent/10 text-fg" : "text-muted"
+                    className={`block w-full px-4 py-2.5 text-left text-[0.9375rem] ${
+                      i === activeIndex ? "bg-accent text-accent-fg" : "text-fg"
                     }`}
                   >
                     {command.label}

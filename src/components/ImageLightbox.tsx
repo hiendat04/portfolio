@@ -63,7 +63,7 @@ export function ImageLightbox({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-white/40 text-2xl leading-none text-white transition-colors hover:bg-white/10"
             >
               &times;
             </button>

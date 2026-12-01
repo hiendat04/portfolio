@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const inter = Inter({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const serif = IBM_Plex_Serif({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-plex-serif",
   display: "swap",
 });
 
@@ -43,19 +52,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <body className="font-sans antialiased">
+    <html
+      lang="en"
+      className={`${sans.variable} ${serif.variable}`}
+      // Tells Next to suspend smooth scrolling while a route transition runs,
+      // so the scroll reset does not animate over the view transition.
+      data-scroll-behavior="smooth"
+    >
+      <body className="bg-bg font-sans text-fg antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1 !important;transform:none !important}`}</style>
-        </noscript>
-        <ThemeProvider>
-          {children}
-          <CommandPalette />
-        </ThemeProvider>
+        <Nav />
+        {children}
+        <Footer />
+        <CommandPalette />
       </body>
     </html>
   );

@@ -1,30 +1,20 @@
 import { skills } from "@/content/skills";
-import { Reveal } from "@/components/motion/Reveal";
-import { DecodeText } from "@/components/DecodeText";
-import { TechChip } from "@/components/TechChip";
+import { Section } from "@/components/Section";
 
 export function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-4xl px-6 py-16">
-      <Reveal>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
-          <DecodeText text="Skills" />
-        </h2>
-      </Reveal>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        {skills.map((group, i) => (
-          <Reveal key={group.category} delay={i * 0.05}>
-            <div>
-              <h3 className="text-sm font-semibold text-fg">{group.category}</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <TechChip key={item} name={item} />
-                ))}
-              </div>
-            </div>
-          </Reveal>
+    <Section id="skills" title="Skills">
+      <dl className="divide-y divide-border">
+        {skills.map((group) => (
+          <div
+            key={group.category}
+            className="grid gap-x-10 gap-y-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[13rem_1fr]"
+          >
+            <dt className="font-semibold">{group.category}</dt>
+            <dd>{group.items.join(", ")}</dd>
+          </div>
         ))}
-      </div>
-    </section>
+      </dl>
+    </Section>
   );
 }

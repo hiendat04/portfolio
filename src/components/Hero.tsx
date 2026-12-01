@@ -1,60 +1,35 @@
-import Image from "next/image";
 import { site } from "@/content/site";
-import { Reveal } from "@/components/motion/Reveal";
-import { HeroSpotlight } from "@/components/HeroSpotlight";
+import { CopyEmail } from "@/components/CopyEmail";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pb-20 pt-24 sm:pt-32">
-      <HeroSpotlight />
-      <div className="relative mx-auto flex max-w-4xl flex-col gap-8 px-6 sm:flex-row sm:items-center">
-        <Reveal>
-          <Image
-            src="/images/self-image.png"
-            alt={site.name}
-            width={800}
-            height={1066}
-            priority
-            className="h-40 w-40 shrink-0 rounded-full border border-border object-cover sm:h-48 sm:w-48"
-          />
-        </Reveal>
-        <div className="flex-1">
-          <Reveal delay={0.05}>
-            <p className="text-sm font-medium text-accent">{site.role}</p>
-            <h1 className="mt-1 text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-              {site.name}
-            </h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-5 max-w-2xl text-lg text-muted">{site.tagline}</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-8 flex flex-wrap gap-4 text-sm">
-              <a
-                href={`mailto:${site.email}`}
-                className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
-              >
-                Email
-              </a>
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
-              >
-                GitHub
-              </a>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-border px-4 py-2 text-fg transition-colors hover:border-accent hover:text-accent"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </Reveal>
-        </div>
+    <section className="mx-auto max-w-5xl px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-24">
+      <h1 className="rise max-w-4xl text-[clamp(2.5rem,6vw,4.25rem)] font-medium leading-[1.08] tracking-[-0.02em]">
+        I build data pipelines, then prove they&rsquo;re right.
+      </h1>
+
+      <p
+        className="rise mt-6 max-w-2xl text-[1.1875rem] leading-[1.65] text-muted"
+        style={{ animationDelay: "90ms" }}
+      >
+        Backend engineer moving into applied AI, MLOps and data engineering.
+        Most of my time goes to lineage, deduplication and validation, because
+        a model is only as trustworthy as the data feeding it.
+      </p>
+
+      <div className="rise mt-9" style={{ animationDelay: "180ms" }}>
+        <CopyEmail />
+        <p className="mt-4 text-[0.9375rem] text-muted">
+          Based in {site.location} and {site.availability.toLowerCase()}. Also on{" "}
+          <a href={site.github} target="_blank" rel="noopener noreferrer" className="link">
+            GitHub
+          </a>{" "}
+          and{" "}
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+            LinkedIn
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

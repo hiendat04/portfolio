@@ -34,7 +34,7 @@ function execute(query: string): Outcome {
 const subscribeNever = () => () => {};
 
 const TOKEN_CLASS: Record<string, string> = {
-  keyword: "text-accent",
+  keyword: "font-bold text-fg",
   string: "text-signal",
   number: "text-fg",
   "quoted-identifier": "text-signal",
@@ -145,12 +145,12 @@ export function SqlConsole() {
   return (
     <section id="query" className="scroll-mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="text-lg font-semibold text-fg">Query the lakehouse</h2>
-        <p className="text-xs text-muted">
-          {totals.toLocaleString()} rows · runs in your browser
+        <h2 className="article-h2">Query the lakehouse</h2>
+        <p className="text-[0.9375rem] italic text-muted">
+          {totals.toLocaleString()} rows, running in your browser
         </p>
       </div>
-      <p className="mt-3 leading-relaxed text-muted">
+      <p className="article-p">
         The whole point of putting Iceberg on top of these pipelines was being
         able to interrogate the output with plain SQL instead of hunting
         through Parquet by hand. So here it is: a sample of the same tables,
@@ -159,17 +159,17 @@ export function SqlConsole() {
         ones the fraud rules actually read. Run anything you like.
       </p>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="mt-6 overflow-hidden rounded-lg border border-border bg-card">
         <div className="flex gap-2 overflow-x-auto border-b border-border px-3 py-2.5 sm:flex-wrap sm:overflow-x-visible">
           {presets.map((preset) => (
             <button
               key={preset.label}
               type="button"
               onClick={() => loadPreset(preset)}
-              className={`shrink-0 rounded-full border px-3 py-1 text-xs transition-colors ${
+              className={`shrink-0 border px-2.5 py-1 text-[0.8125rem] transition-colors ${
                 sql === preset.sql
-                  ? "border-accent text-accent"
-                  : "border-border text-muted hover:border-accent hover:text-accent"
+                  ? "border-accent bg-accent text-accent-fg"
+                  : "border-border text-muted hover:border-fg hover:text-fg"
               }`}
             >
               {preset.label}
@@ -211,14 +211,14 @@ export function SqlConsole() {
               type="button"
               onClick={() => setShowSchema((open) => !open)}
               aria-expanded={showSchema}
-              className="rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+              className="border border-border px-2.5 py-1 text-[0.8125rem] text-muted transition-colors hover:border-fg hover:text-fg"
             >
               {showSchema ? "Hide schema" : "Schema"}
             </button>
             <button
               type="button"
               onClick={() => run(sql)}
-              className="rounded-full bg-accent px-3.5 py-1 text-xs font-medium text-accent-fg transition-opacity hover:opacity-90"
+              className="border border-accent bg-accent px-3 py-1 text-[0.8125rem] font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
             >
               Run ⌘↵
             </button>
@@ -238,12 +238,12 @@ export function SqlConsole() {
                       setNote(table.description);
                       run(next);
                     }}
-                    className="font-mono text-xs text-accent hover:underline"
+                    className="font-mono text-xs font-bold text-fg hover:underline"
                   >
                     {table.name}
                   </button>
-                  <span className="text-[10px] uppercase tracking-wide text-muted">
-                    {table.stage} · {table.rows.length.toLocaleString()} rows
+                  <span className="text-xs italic text-muted">
+                    {table.stage}, {table.rows.length.toLocaleString()} rows
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
@@ -327,13 +327,13 @@ export function SqlConsole() {
                 <span className="font-medium tabular-nums text-fg">
                   {result.rows.length.toLocaleString()}
                 </span>{" "}
-                {result.rows.length === 1 ? "row" : "rows"} ·{" "}
+                {result.rows.length === 1 ? "row" : "rows"},{" "}
                 {hydrated && (
                   <>
                     <span className="tabular-nums">
                       {result.elapsedMs.toFixed(1)} ms
-                    </span>{" "}
-                    ·{" "}
+                    </span>
+                    ,{" "}
                   </>
                 )}
                 <span className="tabular-nums">{result.scanned.toLocaleString()}</span> scanned
@@ -342,7 +342,7 @@ export function SqlConsole() {
                 type="button"
                 onClick={() => setShowPlan((open) => !open)}
                 aria-expanded={showPlan}
-                className="rounded-full border border-border px-3 py-1 text-xs text-muted transition-colors hover:border-accent hover:text-accent"
+                className="border border-border px-2.5 py-1 text-[0.8125rem] text-muted transition-colors hover:border-fg hover:text-fg"
               >
                 {showPlan ? "Hide plan" : "Explain"}
               </button>
@@ -357,7 +357,7 @@ export function SqlConsole() {
                     style={{ paddingLeft: index * 10 }}
                   >
                     <span className="text-muted/60">└</span>
-                    <span className="text-accent">{step.op}</span>
+                    <span className="font-bold text-fg">{step.op}</span>
                     <span className="flex-1 truncate">{step.detail}</span>
                     <span className="tabular-nums text-fg">
                       {step.rows.toLocaleString()} rows
@@ -370,7 +370,7 @@ export function SqlConsole() {
         )}
       </div>
 
-      <p className="mt-3 text-xs leading-relaxed text-muted">
+      <p className="mt-3 text-[0.9375rem] italic leading-relaxed text-muted">
         The rows are generated in your browser from a fixed seed, not pulled
         from the real cluster — but they carry the same defects the real
         pipeline handles, and the numbers reconcile:{" "}

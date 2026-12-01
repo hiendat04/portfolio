@@ -224,11 +224,8 @@ export function PipelineFlow() {
               ? colors.muted
               : colors.accent;
         ctx!.fillStyle = color;
-        ctx!.shadowColor = color;
-        ctx!.shadowBlur = ev.kind === "fraud" ? 9 : ev.kind === "dupe" ? 0 : 6;
         square(point.x, point.y, ev.kind === "fraud" ? 8 : 7);
       }
-      ctx!.shadowBlur = 0;
       ctx!.globalAlpha = 1;
     }
 
@@ -317,15 +314,6 @@ export function PipelineFlow() {
     });
     resizeObserver.observe(container);
 
-    const themeObserver = new MutationObserver(() => {
-      readColors();
-      if (shouldReduceMotion) drawStatic();
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) visible = entry.isIntersecting;
@@ -349,7 +337,6 @@ export function PipelineFlow() {
       cancelAnimationFrame(raf);
       if (flushTimer) clearInterval(flushTimer);
       resizeObserver.disconnect();
-      themeObserver.disconnect();
       intersectionObserver.disconnect();
     };
   }, [measure, readColors, shouldReduceMotion]);
@@ -360,11 +347,11 @@ export function PipelineFlow() {
   return (
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h2 className="text-lg font-semibold text-fg">The streaming path, running</h2>
-        <p className="text-xs text-muted">Simulated replay</p>
+        <h2 className="article-h2">The streaming path, running</h2>
+        <p className="text-[0.9375rem] italic text-muted">Simulated replay</p>
       </div>
 
-        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="mt-6 overflow-hidden rounded-lg border border-border bg-card">
           <div
             ref={containerRef}
             className="relative px-5 py-8 sm:px-8 sm:py-10"
@@ -436,7 +423,7 @@ export function PipelineFlow() {
           </div>
         </div>
 
-        <p className="mt-5 min-h-[3.5rem] max-w-2xl text-sm leading-relaxed text-muted">
+        <p className="mt-4 min-h-[3.5rem] max-w-2xl text-[0.9375rem] italic leading-relaxed text-muted">
           {activeStage
             ? activeStage.detail
             : "Hover or tap a stage to see what happens to an event there."}
@@ -468,8 +455,8 @@ function StageNode({
 }) {
   const activeStyles =
     tone === "signal"
-      ? "border-signal text-signal"
-      : "border-accent text-accent";
+      ? "border-signal bg-signal text-bg"
+      : "border-accent bg-accent text-accent-fg";
 
   return (
     <button
@@ -481,8 +468,8 @@ function StageNode({
       onFocus={() => onHover(stage.id)}
       onBlur={() => onHover(null)}
       onClick={() => onPin(pinned ? null : stage.id)}
-      className={`rounded-xl border bg-card px-3.5 py-2 text-sm whitespace-nowrap transition ${
-        active ? activeStyles : "border-border text-fg"
+      className={`rounded-md border px-3.5 py-2 text-[0.9375rem] whitespace-nowrap transition ${
+        active ? activeStyles : "border-border bg-card text-fg hover:border-fg"
       } ${dimmed ? "opacity-45" : "opacity-100"} ${className}`}
     >
       {stage.label}
@@ -493,7 +480,7 @@ function StageNode({
 function Swatch({ className, label }: { className: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5 text-xs text-muted">
-      <span className={`h-2 w-2 rounded-[2px] ${className}`} aria-hidden="true" />
+      <span className={`h-2 w-2 ${className}`} aria-hidden="true" />
       {label}
     </span>
   );

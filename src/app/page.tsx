@@ -1,30 +1,36 @@
 import { ViewTransition } from "react";
-import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { About } from "@/components/About";
-import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
+import { Experience } from "@/components/Experience";
+import { About } from "@/components/About";
 import { Skills } from "@/components/Skills";
-import { Activity } from "@/components/Activity";
+import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
-import { StreamRail } from "@/components/StreamRail";
 
 export default function Home() {
   return (
-    <ViewTransition>
-      <Nav />
-      <StreamRail />
+    <ViewTransition
+      enter={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      exit={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      default="none"
+    >
       <main>
         <Hero />
-        <Stats />
-        <About />
-        <Experience />
         <Projects />
+        <Experience />
+        <About />
         <Skills />
-        <Activity />
+        <Certifications />
+        <Contact />
       </main>
-      <Contact />
     </ViewTransition>
   );
 }

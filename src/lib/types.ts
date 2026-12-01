@@ -5,7 +5,6 @@ export type ExperienceEntry = {
   start: string;
   end: string;
   bullets: string[];
-  logo?: string;
 };
 
 export type ProjectLink = {

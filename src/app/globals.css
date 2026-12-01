@@ -1,46 +1,103 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
+/* Chalk and ledger green: a cool paper, IBM Plex Serif for headings and
+   Plex Sans for reading, with green reserved for actions and links. */
 @theme {
-  --color-bg: #fafaf9;
-  --color-fg: #18181b;
-  --color-muted: #6b7280;
-  --color-border: #e4e4e7;
+  --color-bg: #f5f6f4;
   --color-card: #ffffff;
-  --color-accent: #4c5fd5;
+  --color-fg: #18201c;
+  --color-muted: #5b6560;
+  --color-border: #d8ddd9;
+  --color-accent: #1f5c45;
+  --color-accent-hover: #174a37;
   --color-accent-fg: #ffffff;
-  --color-accent-rgb: 76 95 213;
-  --color-signal: #b45309;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-accent-rgb: 31 92 69;
+  /* Proof red: only for fraud flags and errors inside the demos. */
+  --color-signal: #b3261e;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-plex-serif), Georgia, serif;
 }
 
-.dark {
-  --color-bg: #0b0b0e;
-  --color-fg: #f4f4f5;
-  --color-muted: #a1a1aa;
-  --color-border: #27272a;
-  --color-card: #17171b;
-  --color-accent: #818cf8;
-  --color-accent-fg: #0b0b0e;
-  --color-accent-rgb: 129 140 248;
-  --color-signal: #f59e0b;
+@utility link {
+  color: var(--color-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+@utility article-h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
 }
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-  transition: background-color 0.2s ease, color 0.2s ease;
+@utility article-p {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* The page's one orchestrated moment: the hero settles in on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.rise {
+  animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
   }
 
   *,
@@ -50,5 +107,77 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* --- View transitions -------------------------------------------------- */
+/* Kept deliberately quiet: a short morph on the project title, a small
+   directional slide, and a header that never moves. */
+
+::view-transition {
+  /* The transition overlay would otherwise swallow clicks mid-animation. */
+  pointer-events: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: vt-blur;
+}
+
+@keyframes vt-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
+::view-transition-old(.nav-forward) {
+  --vt-slide: -48px;
+  animation: 150ms ease-in both vt-fade reverse, 380ms ease-in-out both vt-slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --vt-slide: 48px;
+  animation: 210ms ease-out 150ms both vt-fade, 380ms ease-in-out both vt-slide;
+}
+
+::view-transition-old(.nav-back) {
+  --vt-slide: 48px;
+  animation: 150ms ease-in both vt-fade reverse, 380ms ease-in-out both vt-slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --vt-slide: -48px;
+  animation: 210ms ease-out 150ms both vt-fade, 380ms ease-in-out both vt-slide;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-slide);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

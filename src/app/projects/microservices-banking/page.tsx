@@ -15,26 +15,38 @@ export default function MicroservicesBankingPage() {
   if (!project) notFound();
 
   return (
-    <ViewTransition>
+    <ViewTransition
+      enter={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      exit={{
+        "nav-forward": "nav-forward",
+        "nav-back": "nav-back",
+        default: "none",
+      }}
+      default="none"
+    >
     <CaseStudyLayout project={project}>
       <section>
-        <h2 className="text-lg font-semibold text-fg">The problem</h2>
-        <p className="mt-3 leading-relaxed text-muted">
+        <h2 className="article-h2">The problem</h2>
+        <p className="article-p">
           I built this to practice something specific: how a monolith
           actually earns the coordination overhead of splitting into
           services. Accounts, cards, and loans are the textbook example in
           banking because they genuinely change at different rates and
           carry different risk profiles in a real bank, even though at
           three services this project would have been perfectly fine as a
-          monolith. The interesting part isn&apos;t the split itself, it&apos;s
-          whether you can still see what&apos;s happening across services once
-          you&apos;ve made it, which is where most of the actual engineering
+          monolith. The interesting part isn&rsquo;t the split itself, it&rsquo;s
+          whether you can still see what&rsquo;s happening across services once
+          you&rsquo;ve made it, which is where most of the actual engineering
           here went.
         </p>
       </section>
       <section>
-        <h2 className="text-lg font-semibold text-fg">Architecture</h2>
-        <p className="mt-3 leading-relaxed text-muted">
+        <h2 className="article-h2">Architecture</h2>
+        <p className="article-p">
           Three Spring Boot services (Accounts, Cards, and Loans) sit
           behind a Spring Cloud Gateway, register with a Eureka discovery
           server, and pull shared configuration from a dedicated Config
@@ -44,7 +56,7 @@ export default function MicroservicesBankingPage() {
           once you split a system apart (dynamic service discovery instead
           of hardcoded URLs, centralized configuration instead of
           copy-pasted properties files) rather than fighting a second
-          framework&apos;s conventions on top of learning the pattern. The
+          framework&rsquo;s conventions on top of learning the pattern. The
           three services together expose 15+ REST endpoints documented
           through OpenAPI/Swagger, so the contract between services (and
           any future consumer) is explicit instead of something you have to
@@ -52,10 +64,10 @@ export default function MicroservicesBankingPage() {
         </p>
       </section>
       <section>
-        <h2 className="text-lg font-semibold text-fg">Observability</h2>
-        <p className="mt-3 leading-relaxed text-muted">
-          Once you have three services calling each other, &quot;where did
-          this request actually go&quot; stops being a rhetorical question.
+        <h2 className="article-h2">Observability</h2>
+        <p className="article-p">
+          Once you have three services calling each other, &ldquo;where did
+          this request actually go&rdquo; stops being a rhetorical question.
           I instrumented 100% of core service requests with OpenTelemetry
           distributed tracing, feeding Prometheus and Grafana dashboards,
           specifically to answer that for myself instead of guessing from
@@ -66,17 +78,17 @@ export default function MicroservicesBankingPage() {
           flow again. I had already built custom auth from scratch at FinX
           Connect, and the useful lesson here was the opposite one: how a
           real identity provider handles OAuth2/OIDC, token issuance, and
-          role management, so I&apos;m not reinventing that logic in every
+          role management, so I&rsquo;m not reinventing that logic in every
           project I touch. Kafka handles asynchronous messaging between
           services, and the whole stack is packaged for Dockerized local
           deployment and Kubernetes-ready service packaging.
         </p>
       </section>
       <section>
-        <h2 className="text-lg font-semibold text-fg">Result</h2>
-        <p className="mt-3 leading-relaxed text-muted">
+        <h2 className="article-h2">Result</h2>
+        <p className="article-p">
           What this project actually proved to me is narrower than
-          &quot;I can build microservices&quot;: it&apos;s that I know the
+          &ldquo;I can build microservices&rdquo;: it&rsquo;s that I know the
           difference between splitting a system for a real reason and
           splitting it to practice the coordination problems that come
           with it. Every request traceable, every endpoint documented,

@@ -71,7 +71,7 @@ function CompareFrame({
       ref={containerRef}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      className="relative h-full w-full touch-none select-none overflow-hidden rounded-2xl border border-border"
+      className="relative h-full w-full touch-none select-none overflow-hidden rounded-lg border border-border bg-white"
     >
       <Image
         src={afterSrc}
@@ -95,18 +95,18 @@ function CompareFrame({
         />
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white">
+      <span className="pointer-events-none absolute left-3 top-3 rounded bg-fg px-2 py-0.5 text-[0.8125rem] text-bg">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium text-white">
+      <span className="pointer-events-none absolute right-3 top-3 rounded bg-fg px-2 py-0.5 text-[0.8125rem] text-bg">
         {afterLabel}
       </span>
 
       <div
-        className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-white"
+        className="pointer-events-none absolute bottom-0 top-0 w-px bg-fg"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-fg shadow-md">
+        <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-fg bg-card text-fg">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
               d="M5 3 1 8l4 5M11 3l4 5-4 5"
@@ -178,7 +178,7 @@ export function CompareSlider({
             setIsOpen(true);
           }}
           aria-label="Zoom in to compare full size"
-          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black/85"
+          className="absolute bottom-3 right-3 flex h-9 w-9 rounded-md items-center justify-center bg-accent text-accent-fg transition-colors hover:bg-accent-hover"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path
@@ -208,7 +208,7 @@ export function CompareSlider({
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Close"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-white/40 text-2xl leading-none text-white transition-colors hover:bg-white/10"
             >
               &times;
             </button>
