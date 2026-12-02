@@ -4,6 +4,7 @@ export type ExperienceEntry = {
   location: string;
   start: string;
   end: string;
+  logo?: string;
   bullets: string[];
 };
 

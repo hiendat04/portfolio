@@ -35,18 +35,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Dat Mai | Software Engineer",
   description:
-    "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
+    "I build data pipelines, and the platforms that serve ML and LLMs in the cloud.",
   openGraph: {
     title: "Dat Mai | Software Engineer",
     description:
-      "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
+      "I build data pipelines, and the platforms that serve ML and LLMs in the cloud.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Dat Mai | Software Engineer",
     description:
-      "Backend engineer bridging into Applied AI, MLOps & Data Engineering.",
+      "I build data pipelines, and the platforms that serve ML and LLMs in the cloud.",
   },
 };
 

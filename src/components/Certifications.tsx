@@ -7,7 +7,7 @@ export function Certifications() {
     <Section id="certifications" title="Certifications">
       <ul className="divide-y divide-border">
         {certifications.map((cert) => (
-          <li key={cert.code} className="flex items-center gap-6 py-6 first:pt-0 last:pb-0">
+          <li key={cert.code} className="reveal flex items-center gap-6 py-6 first:pt-0 last:pb-0">
             <a href={cert.url} target="_blank" rel="noopener noreferrer" className="shrink-0">
               <Image
                 src={cert.image}

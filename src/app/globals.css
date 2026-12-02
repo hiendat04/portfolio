@@ -91,12 +91,61 @@
   animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Hero headline: each word lifts out of a soft blur, staggered inline. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(8px);
+  }
+}
+
+.word {
+  display: inline-block;
+  animation: word-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Rows below the fold ease up as they scroll into view. Pure CSS: browsers
+   without scroll timelines simply show the content. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+/* Nav links: an underline that draws in from the left. */
+@utility nav-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms;
+
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .rise {
+  .rise,
+  .word,
+  .reveal {
     animation: none;
   }
 

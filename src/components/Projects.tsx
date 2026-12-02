@@ -7,7 +7,7 @@ export function Projects() {
     <Section id="projects" title="Projects">
       <ul className="-mt-6 divide-y divide-border">
         {projects.map((project) => (
-          <li key={project.slug}>
+          <li key={project.slug} className="reveal">
             <ProjectCard project={project} />
           </li>
         ))}

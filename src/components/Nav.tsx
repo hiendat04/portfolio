@@ -15,7 +15,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <nav aria-label="Sections" className="mr-4 hidden gap-6 text-[0.9375rem] text-muted md:flex">
             {navLinks.map((link) => (
-              <Link key={link.id} href={`/#${link.id}`} className="transition-colors hover:text-fg">
+              <Link key={link.id} href={`/#${link.id}`} className="nav-link hover:text-fg">
                 {link.label}
               </Link>
             ))}

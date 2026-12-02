@@ -23,8 +23,8 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 30, fontWeight: 600, color: "#1f5c45" }}>
           {`${site.name}, ${site.role}`}
         </div>
-        <div style={{ marginTop: 28, fontSize: 80, fontWeight: 600, lineHeight: 1.1, maxWidth: 960 }}>
-          I build data pipelines, then prove they&rsquo;re right.
+        <div style={{ marginTop: 28, fontSize: 68, fontWeight: 600, lineHeight: 1.12, maxWidth: 960 }}>
+          I build data pipelines, and the platforms that serve ML and LLMs in the cloud.
         </div>
       </div>
     ),

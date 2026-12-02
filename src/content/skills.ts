@@ -1,28 +1,25 @@
 import type { SkillGroup } from "@/lib/types";
 
+// Mirrors "Technical Skills" in public/resume/Dat_Mai_Resume.pdf.
 export const skills: SkillGroup[] = [
   {
     category: "Languages",
-    items: ["Python", "Java", "SQL", "C++", "TypeScript", "JavaScript"],
+    items: ["Python", "Java", "SQL", "Bash"],
   },
   {
-    category: "Data Engineering & Streaming",
-    items: ["Apache Spark", "Apache Kafka", "Apache Flink", "Apache Airflow", "Apache Iceberg", "Trino", "AWS Glue"],
+    category: "ML & MLOps",
+    items: ["scikit-learn", "XGBoost", "pandas", "MLflow", "Kubeflow", "KServe", "Feast", "Airflow"],
   },
   {
-    category: "MLOps, Cloud & DevOps",
-    items: ["AWS", "Docker", "Kubernetes", "DataHub", "OpenTelemetry", "Git"],
+    category: "LLMs & Agents",
+    items: ["RAG", "pgvector", "llama.cpp", "llm-d", "LLM agents (kagent, MCP, A2A)", "LLM evaluation", "Claude Code"],
   },
   {
-    category: "Backend",
-    items: ["Spring Boot", "Spring Security (JWT/OAuth2)", "Spring Data JPA", "Hibernate", "JUnit5", "FastAPI", "Flask", "React Query (TanStack)"],
+    category: "Backend & Data",
+    items: ["FastAPI", "Spring Boot", "REST APIs", "PostgreSQL", "Redis", "Kafka", "Flink", "Spark", "Iceberg"],
   },
   {
-    category: "Database",
-    items: ["PostgreSQL", "MySQL"],
-  },
-  {
-    category: "Frontend",
-    items: ["Next.js", "React", "Tailwind CSS"],
+    category: "Cloud & DevOps",
+    items: ["Docker", "Kubernetes", "Helm", "KEDA", "Jenkins CI/CD", "Terraform", "AWS", "Google Cloud", "Linux", "Git"],
   },
 ];

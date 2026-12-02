@@ -15,6 +15,42 @@ export const metadata: Metadata = {
   description: project?.tagline,
 };
 
+const RESULTS: [string, string][] = [
+  ["Serving", "p95 200 ms against a 500 ms SLA; 120 req/s with 0 of 46,714 requests failed"],
+  ["Releases", "2,000 of 2,000 requests served through a failed release and its automatic rollback"],
+  ["Canary", "a new model promoted from 20% to 100% in 47 minutes, rolled back on failures"],
+  ["LLM latency", "median time to first token 4.4x faster (47.0 → 10.7 s) with llm-d’s cache-aware routing"],
+  ["RAG", "12 of 12 golden questions retrieved, 11 of them at rank 1"],
+  ["Model", "test PR-AUC 1.77x the fraud base rate on 500K payments, on a time-ordered split"],
+  ["Lookups", "PostgreSQL up to 4,500x faster (335 → 0.075 ms) on 7.06M rows, indexed from query plans"],
+  ["Streaming", "54% fewer too-late events (61% → 28%) with a watermark set at measured p95 lateness"],
+  ["Spark", "Silver sort 17x faster per task (665 → 39 s) with AQE and right-sized shuffle partitions"],
+  ["Tests", "100% branch coverage over 250 API tests, 89.6% mutation score"],
+];
+
+function Figure({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+}) {
+  return (
+    <figure className="mt-8">
+      <div className="overflow-hidden rounded-lg border border-border bg-white">
+        <ImageLightbox src={src} alt={alt} width={width} height={height} className="w-full" />
+      </div>
+      <figcaption className="mt-2.5 text-[0.9375rem] text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
 export default function FraudStreamPage() {
   if (!project) notFound();
 
@@ -34,135 +70,125 @@ export default function FraudStreamPage() {
     >
     <CaseStudyLayout project={project}>
       <section>
-        <h2 className="article-h2">The problem</h2>
+        <h2 className="article-h2">What it is</h2>
         <p className="article-p">
-          Fraud detection needs two different views of the same data: a deep
-          historical record for offline analysis, and a live view of
-          transactions as they happen. The common failure mode is
-          maintaining two disconnected systems, a batch warehouse and a
-          separate streaming layer, that drift out of sync until nobody
-          trusts the lineage anymore. I wanted FraudStream to do both
-          honestly under one governed catalog, without forcing a single
-          engine to pretend it&rsquo;s equally good at both jobs.
+          A fraud detection platform built the way a real one has to be. Payments
+          arrive messy, with late events, duplicates, schema changes and skew
+          planted on purpose. What comes out is a tested, autoscaled fraud model
+          served on Kubernetes, and an LLM copilot that tells an analyst why a
+          payment was flagged. The model decides; the LLM layer only explains,
+          and can&rsquo;t change a score. The whole platform comes up on Google
+          Cloud with one command.
         </p>
+        <dl className="mt-8 divide-y divide-border border-y border-border">
+          {RESULTS.map(([label, result]) => (
+            <div key={label} className="grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[9rem_1fr]">
+              <dt className="font-semibold">{label}</dt>
+              <dd className="text-[1.0625rem]">{result}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
+
       <section>
         <h2 className="article-h2">Architecture</h2>
         <p className="article-p">
-          I split this into two engines on purpose instead of forcing one
-          tool to do both jobs. Spark handles the batch side: Airflow
-          already orchestrates the raw-to-Bronze-to-Silver-to-Gold
-          promotion and lands clean Parquet files at each stage, and Spark
-          is simply the better fit for querying and transforming data
-          that&rsquo;s already sitting in Parquet. For the live side, I
-          reached for Flink instead of Spark Structured Streaming. Spark&rsquo;s
-          streaming mode is still fundamentally micro-batching under the
-          hood, and I wanted true windowed aggregations over the live Kafka
-          stream (5-minute customer and merchant feature windows), plus a
-          consumer model built for streaming from the ground up rather than
-          bolted on. Flink treats Kafka as a native source and processes
-          events as they arrive instead of polling in small batches, which
-          matters when the whole point of the streaming side is catching
-          fraud signals close to real time.
+          Two platforms in one cloud session. The data and ML platform turns raw
+          payments into a served model; the LLM platform answers questions about
+          it. Click a diagram to zoom in.
         </p>
-        <p className="article-p">
-          Kafka itself was a call I made mostly on familiarity, but it earns
-          its place here beyond that. Its retention window means a
-          downstream consumer that falls behind, or a brand new pipeline I
-          want to add later, can replay the same events instead of losing
-          them, which isn&rsquo;t true of a broker like RabbitMQ that drops a
-          message once it&rsquo;s acknowledged. Kafka consumers also pull at
-          their own pace instead of having the broker push messages at
-          them, which gives the streaming side control over its own
-          backpressure.
-        </p>
-        <p className="article-p">
-          Both paths write into a shared Apache Iceberg catalog on
-          PostgreSQL. I added Iceberg specifically so I could inspect the
-          output with plain SQL instead of hunting through raw Parquet
-          files by hand. It sits as a queryable layer on top of the same
-          files Spark and Flink already produce, so batch and streaming
-          results land in one place I can actually interrogate rather than
-          two silos I have to reconcile manually. Postgres backing the
-          catalog was the pragmatic default: I know it well, and there was
-          no reason to bring in another piece of infrastructure just to
-          store catalog metadata. Airflow ties the whole thing together,
-          promoting data through Bronze to Gold via asset-aware DAGs, and
-          DataHub tracks lineage across all three pipelines end to end.
-        </p>
-        <div className="mt-8 overflow-hidden rounded-lg border border-border bg-white">
-          <ImageLightbox
-            src="/images/architecture.png"
-            alt="FraudStream architecture diagram: Spark batch and Flink streaming pipelines writing into a shared Apache Iceberg catalog on PostgreSQL, orchestrated by Airflow and tracked in DataHub"
-            width={2000}
-            height={843}
-            className="w-full"
-          />
-        </div>
+        <Figure
+          src="/images/fraudstream/data-and-ml-platform.png"
+          alt="FraudStream data and ML platform on Google Cloud: Spark and Flink write to an Iceberg lakehouse, Feast serves features from Redis, Kubeflow trains XGBoost, MLflow registers it, KServe serves it behind an NGINX gateway, with Airflow, DataHub, Vault, Jenkins and Terraform around it"
+          width={3400}
+          height={3580}
+          caption="The data and ML platform: batch and streaming into one Iceberg lakehouse, features in Feast, training on Kubeflow, the model on KServe."
+        />
+        <Figure
+          src="/images/fraudstream/llm-platform.png"
+          alt="FraudStream LLM platform on GKE: an analyst asks the coordinator agent through NGINX; kagent agents run in gVisor sandboxes, call MCP tools through an MCP gateway, and reach Qwen3 on llama.cpp through agentgateway and llm-d; a daily RAG job embeds the handbook into pgvector"
+          width={3600}
+          height={2385}
+          caption="The LLM platform: three agents in gVisor sandboxes, MCP tools behind a gateway, and Qwen3 served through llm-d."
+        />
       </section>
+
       <PipelineFlow />
+
+      <section>
+        <h2 className="article-h2">Shipping models safely</h2>
+        <p className="article-p">
+          A new model version never replaces the old one blind. It takes a share
+          of real traffic, and a Jenkins job steps it up while it behaves like
+          production, rolls it back when it doesn&rsquo;t, and stops for a person
+          when it&rsquo;s unsure. Every payment leaves a trace, a log line and a
+          count.
+        </p>
+        <Figure
+          src="/images/fraudstream/canary-rollout.png"
+          alt="Grafana Model A/B dashboard: version 4's share of answers climbing step by step from 20% to 100% while version 2's falls to zero, with score quantiles matching between versions"
+          width={2400}
+          height={1144}
+          caption="A canary taking over from 20% to 100% of traffic, judged at every step."
+        />
+        <Figure
+          src="/images/fraudstream/payment-trace.png"
+          alt="Jaeger trace of one POST /v1/predict request taking 28.3 ms: Redis feature lookup, model call, then the drift-detection call"
+          width={2400}
+          height={793}
+          caption="One payment scored in 28 ms: features from Redis, the model, then the drift check."
+        />
+      </section>
+
+      <section>
+        <h2 className="article-h2">The analyst copilot</h2>
+        <p className="article-p">
+          An analyst asks the coordinator agent why a payment was flagged. It asks
+          two specialists through an A2A gateway, and they answer from the same
+          features and the same model through MCP tools, citing the fraud
+          handbook through RAG. A graph database adds what the model can&rsquo;t
+          see: ten shared devices carry 28.6% of all fraud.
+        </p>
+        <Figure
+          src="/images/fraudstream/coordinator-answer.png"
+          alt="kagent chat with the coordinator agent: the model's fraud probability of 0.603 against a 0.626 threshold, the handbook sections to check, and the decision not flagged, each point credited to the risk agent"
+          width={2400}
+          height={1146}
+          caption="The coordinator's answer: the model's score, the handbook pages to check, and the decision."
+        />
+        <Figure
+          src="/images/fraudstream/fraud-ring-graph.png"
+          alt="Memgraph force-directed graph: one device at the centre connected to hundreds of payments, each from a different customer"
+          width={2400}
+          height={1165}
+          caption="A fraud ring in Memgraph: one device, hundreds of payments, a different customer on each."
+        />
+      </section>
+
       <SqlConsole />
+
       <section>
         <h2 className="article-h2">Performance work</h2>
         <p className="article-p">
-          The first version of the Spark ETL stage took 246 seconds.
-          Profiling it showed 200 shuffle partitions for a job moving a
-          fairly modest amount of data, way more overhead than the workload
-          actually needed. Enabling Adaptive Query Execution and
-          right-sizing that down to 8 partitions cut it to 21 seconds, an
-          11.7x improvement, since AQE could coalesce partitions at runtime
-          instead of me guessing a fixed number upfront. On the streaming
-          side, the initial Flink graph had 30 separate vertices and a
-          Kafka backlog that kept growing because too many operators were
-          running at parallelism 1. Chaining the operators together and
-          bumping parallelism 4x collapsed that down to 6 vertices and let
-          the pipeline actually drain the backlog instead of falling
-          further behind.
+          Every speed-up is measured from the runtime UIs, before and after. The
+          Flink job graph shrank from 30 vertices to 6 with operator chaining,
+          and its Kafka backlog started draining instead of growing.
         </p>
-        <div className="mt-8 grid gap-10">
-          <div>
-            <CompareSlider
-              beforeSrc="/images/fraudstream/spark-baseline.png"
-              beforeAlt="Spark SQL query summary before optimization: main query duration of 4.1 minutes"
-              beforeLabel="4.1 min"
-              afterSrc="/images/fraudstream/spark-optimized.png"
-              afterAlt="Spark SQL query summary after optimization: main query duration of 21 seconds"
-              afterLabel="21 s"
-              aspectWidth={1999}
-              aspectHeight={839}
-            />
-            <p className="mt-2.5 text-[0.9375rem] italic text-muted">
-              Drag to compare: Spark query duration, baseline vs. optimized
-            </p>
-          </div>
-          <div>
-            <CompareSlider
-              beforeSrc="/images/fraudstream/flink-baseline.png"
-              beforeAlt="Flink job graph before optimization, spanning 30 execution vertices"
-              beforeLabel="30 vertices"
-              afterSrc="/images/fraudstream/flink-optimized.png"
-              afterAlt="Flink job graph after optimization, chained down to 6 execution vertices"
-              afterLabel="6 vertices"
-              aspectWidth={2430}
-              aspectHeight={1414}
-            />
-            <p className="mt-2.5 text-[0.9375rem] italic text-muted">
-              Drag to compare: Flink execution graph, baseline vs. optimized
-            </p>
-          </div>
+        <div className="mt-8">
+          <CompareSlider
+            beforeSrc="/images/fraudstream/flink-baseline.png"
+            beforeAlt="Flink job graph before optimization, spanning 30 execution vertices"
+            beforeLabel="30 vertices"
+            afterSrc="/images/fraudstream/flink-optimized.png"
+            afterAlt="Flink job graph after optimization, chained down to 6 execution vertices"
+            afterLabel="6 vertices"
+            aspectWidth={2430}
+            aspectHeight={1414}
+          />
+          <p className="mt-2.5 text-[0.9375rem] text-muted">
+            Drag to compare: the Flink job graph, before and after chaining.
+          </p>
         </div>
-      </section>
-      <section>
-        <h2 className="article-h2">Result</h2>
-        <p className="article-p">
-          What I ended up with is a single governed lakehouse serving both
-          historical analysis and real-time fraud signals, with validated,
-          leakage-free lineage across all three pipelines. That matters
-          more than it sounds: a fraud model is only as trustworthy as the
-          data feeding it, and I would rather catch a leakage or
-          duplication bug in DataHub&rsquo;s lineage graph than find out
-          about it after a model has already trained on bad data.
-        </p>
       </section>
     </CaseStudyLayout>
     </ViewTransition>

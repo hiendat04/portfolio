@@ -3,9 +3,9 @@ export const site = {
   name: "Dat Mai",
   role: "Software Engineer",
   tagline:
-    "Backend engineer bridging into Applied AI, MLOps & Data Engineering",
-  bio: "I started on the backend, writing Spring Boot services and chasing N+1 queries out of a fintech’s API. What pulled me toward data engineering was a summer at Sun Life spent automating validation for a migration, where the hard part was never the transformation, it was proving the numbers were still right afterward. That’s still the part I care about most: a fraud model is only as trustworthy as the pipeline feeding it, so I’d rather spend my time on lineage, deduplication, and validation than on model architecture.",
-  education: "M.S. in Computer Science (GPA 4.0/4.0), Wichita State University, expected May 2027",
+    "I build data pipelines, and the platforms that serve ML and LLMs in the cloud",
+  bio: "I grew up in Vietnam and studied e-commerce at the University of Economics Ho Chi Minh City, a long way from computer science. Along the way I found a real passion for technology, and it kept pulling at me until I decided to bet on it. So I took the risk: I left home to start a master’s in computer science in the U.S., without a CS degree behind me. Now I’m on the journey I came here for, becoming an engineer in the country that leads the tech world. I’m giving it everything I have, because I love this work and I have the energy to keep going.",
+  education: "M.S. in Computer Science (GPA 3.925/4.0), Wichita State University, expected Dec 2027",
   location: "Kansas, U.S.",
   availability: "Open to new roles",
   email: "hiendat04@gmail.com",

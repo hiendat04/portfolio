@@ -4,10 +4,10 @@ import { Section } from "@/components/Section";
 export function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="max-w-3xl font-serif text-[1.5rem] font-medium leading-snug">
+      <p className="reveal max-w-3xl font-serif text-[1.5rem] font-medium leading-snug">
         Open to backend, applied AI, MLOps and data engineering roles.
       </p>
-      <p className="mt-2 max-w-3xl text-[1.1875rem] leading-[1.7]">
+      <p className="reveal mt-2 max-w-3xl text-[1.1875rem] leading-[1.7]">
         Email is the fastest way to reach me, at{" "}
         <a href={`mailto:${site.email}`} className="link">
           {site.email}

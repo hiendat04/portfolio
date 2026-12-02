@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       <div>
-        <h3 className="text-[1.5rem] font-medium leading-snug transition-colors group-hover:text-accent">
+        <h3 className="text-[1.5rem] font-medium leading-snug transition duration-300 ease-out group-hover:translate-x-1 group-hover:text-accent">
           <ViewTransition
             name={`project-title-${project.slug}`}
             share="morph"
